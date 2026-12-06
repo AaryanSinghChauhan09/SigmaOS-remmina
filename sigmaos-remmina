@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# sigmaos-remmina — Remmina remote desktop connection manager for SigmaOS.
+# List .remmina profiles, launch connections, check remmina status.
+# Inspired by remmina(1), GNOME Connections, and KDE Connect RDP.
+#
+# Commands:
+#   sigmaos-remmina list             List saved connections
+#   sigmaos-remmina connect NAME     Launch a saved connection
+#   sigmaos-remmina new NAME PROTO HOST [PORT]
+#                               Create a profile (PROTO: rdp|vnc|ssh)
+#   sigmaos-remmina status          remmina process state
+#   -h, --help                      Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 remmina missing.
+
+set -u
+PROG="sigmaos-remmina"
+REMMINA="${SIGMAOS_REMMINA:-remmina}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list                          List saved connections
+  connect NAME                  Launch connection NAME
+  new NAME PROTO HOST [PORT]    Create profile (rdp|vnc|ssh)
+  status                        remmina state
+  -h, --help                    Show this help
+EOF
+}
+
+have_remmina() {
+    command -v "$REMMINA" >/dev/null 2>&1 || {
+        echo "$PROG: remmina not installed (sudo pacman -S remmina)" >&2; return 2; }
+}
+
+cmd_list() {
+    have_remmina || return 2
+    local dir="$HOME/.local/share/remmina" dir2="${XDG_DATA_HOME:-$HOME/.local/share}/remmina"
+    for d in "$dir" "$dir2"; do
+        [[ -d "$d" ]] || continue
+        for f in "$d"/*.remmina; do
+            [[ -f "$f" ]] || continue
+            local name server proto
+            name=$(grep -E '^name=' "$f" | head -1 | cut -d= -f2)
+            server=$(grep -E '^server=' "$f" | head -1 | cut -d= -f2)
+            proto=$(grep -E '^protocol=' "$f" | head -1 | cut -d= -f2)
+            printf '%-20s %-8s %s\n' "${name:-$(basename "$f" .remmina)}" "$proto" "$server"
+        done
+    done | sort -u
+}
+
+cmd_connect() {
+    have_remmina || return 2
+    local name="${1:-}"
+    [[ -n "$name" ]] || { echo "Usage: $PROG connect NAME" >&2; return 1; }
+    "$REMMINA" -c "$name.remmina" 2>/dev/null || "$REMMINA" "$name" 2>/dev/null || \
+        echo "$PROG: connection '$name' not found (check 'list')"
+}
+
+cmd_new() {
+    have_remmina || return 2
+    local name="${1:-}" proto="${2:-}" host="${3:-}" port="${4:-}"
+    [[ -n "$name" && -n "$proto" && -n "$host" ]] || {
+        echo "Usage: $PROG new NAME PROTO HOST [PORT]" >&2; return 1; }
+    local dir="$HOME/.local/share/remmina"; mkdir -p "$dir"
+    local f="$dir/$name.remmina"
+    cat > "$f" <<EOF
+[remmina]
+name=$name
+protocol=$proto
+server=$host${port:+:$port}
+EOF
+    chmod 600 "$f"
+    echo "created: $f"
+}
+
+cmd_status() {
+    pgrep -f remmina >/dev/null && echo "remmina: running" || echo "remmina: not running"
+}
+
+case "${1:-list}" in
+    list)     cmd_list ;;
+    connect)  shift; cmd_connect "$@" ;;
+    new)      shift; cmd_new "$@" ;;
+    status)   cmd_status ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")       cmd_list ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
