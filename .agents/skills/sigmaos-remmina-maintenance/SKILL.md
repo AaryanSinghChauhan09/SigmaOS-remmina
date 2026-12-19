@@ -1,6 +1,6 @@
 ---
 name: sigmaos-remmina-maintenance
-description: Maintain SigmaOS-remmina (sigmaos): Remmina connection manager — list/connect/new profiles.
+description: "Maintain SigmaOS-remmina (sigmaos): Remmina connection manager — list/connect/new profiles."
 ---
 
 # SigmaOS-remmina Maintenance & Parity Skill
