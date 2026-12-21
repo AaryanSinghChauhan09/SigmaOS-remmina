@@ -1,12 +1,11 @@
 # Changelog
 
-All notable changes to `SigmaOS-remmina` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: Remmina connection manager — list/connect/new profiles.
+- initial remmina component (2026-12-06, `ec72bbb`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `2f1bf8b`)
