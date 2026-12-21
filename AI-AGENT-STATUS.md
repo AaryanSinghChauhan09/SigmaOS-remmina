@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-remmina
 - **Description:** Remmina connection manager — list/connect/new profiles.
-- **Implementation:** Shell tool(s): sigmaos-remmina
+- **Implementation:** shell tool(s): `sigmaos-remmina`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
