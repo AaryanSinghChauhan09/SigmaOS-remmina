@@ -2,7 +2,7 @@
 
 - **Description:** Remmina connection manager — list/connect/new profiles.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-remmina`
 - **Tests:** `tests/` present
 - **Provides:** `remote_desktop`
