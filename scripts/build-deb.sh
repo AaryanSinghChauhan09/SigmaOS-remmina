@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Remmina connection manager — list/connect/new profiles.
- Remmina connection manager — list/connect/new profiles.
+ SigmaOS component: Remmina connection manager — list/connect/new profiles.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
