@@ -1,6 +1,7 @@
 ## SigmaOS-remmina
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-remmina — Development Plan
 - [remmina_Wiki](remmina_Wiki.md) — SigmaOS-remmina Component Wiki
 
 ## Fleet
